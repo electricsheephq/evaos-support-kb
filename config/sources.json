@@ -41,9 +41,8 @@
       "id": "evaos-help",
       "type": "curated",
       "upstream": "https://github.com/electricsheephq/evaos-support-kb",
-      "ref": "repository",
+      "ref": "main",
       "license": "MIT"
     }
   ]
 }
-

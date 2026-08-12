@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-12T13:13:45Z",
+  "generatedAt": "2026-08-12T13:13:51Z",
   "sources": [
     {
       "id": "hermes-docs",
@@ -47,7 +47,7 @@
       "id": "evaos-help",
       "type": "curated",
       "upstream": "https://github.com/electricsheephq/evaos-support-kb",
-      "ref": "3aea7b9a09043efd4fc105fc8cea183258499c50",
+      "ref": "main",
       "contentSha256": "0b97c82e35666021d08f8b4195277193d0694b0508627acc31ad444fbc2d485c",
       "pageCount": 5,
       "minimumGbrain": "0.42.72.1"

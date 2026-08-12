@@ -60,7 +60,7 @@ def main() -> int:
             "id": source["id"],
             "type": source["type"],
             "upstream": source["upstream"],
-            "ref": repo_commit() if source["type"] == "curated" else source["ref"],
+            "ref": source["ref"],
             "contentSha256": digest,
             "pageCount": pages,
             "minimumGbrain": config["minimumGbrain"],

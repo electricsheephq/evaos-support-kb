@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "minimumGbrain": "0.42.72.1",
+  "sources": [
+    {
+      "id": "hermes-docs",
+      "type": "git",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "ref": "v2026.8.3",
+      "commit": "3c27eb6234bf91b8ceee9e9071591b31e9b148cb",
+      "paths": ["docs"],
+      "license": "MIT"
+    },
+    {
+      "id": "gbrain-docs",
+      "type": "git",
+      "upstream": "https://github.com/garrytan/gbrain",
+      "ref": "v0.42.72.1",
+      "commit": "6d1232d5a67c9ab7086d00aaa4d362324919fb3d",
+      "paths": ["docs", "README.md"],
+      "license": "MIT",
+      "latestObserved": "v0.45.2.0"
+    },
+    {
+      "id": "paperclip-docs",
+      "type": "git",
+      "upstream": "https://github.com/paperclipai/paperclip",
+      "ref": "v2026.722.0",
+      "commit": "e55d702916c4d3ddbcac49b697f879808b160f59",
+      "paths": ["docs", "doc", "README.md"],
+      "license": "MIT"
+    },
+    {
+      "id": "pipedream-docs",
+      "type": "saas",
+      "upstream": "https://pipedream.com/docs/llms-full.txt",
+      "ref": "weekly",
+      "license": "upstream terms"
+    },
+    {
+      "id": "evaos-help",
+      "type": "curated",
+      "upstream": "https://github.com/electricsheephq/evaos-support-kb",
+      "ref": "repository",
+      "license": "MIT"
+    }
+  ]
+}
+

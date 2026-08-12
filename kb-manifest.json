@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-12T13:13:51Z",
+  "generatedAt": "2026-08-12T13:16:49Z",
   "sources": [
     {
       "id": "hermes-docs",
@@ -28,8 +28,8 @@
       "type": "git",
       "upstream": "https://github.com/paperclipai/paperclip",
       "ref": "v2026.722.0",
-      "contentSha256": "ed610f2d96846b838c402bab603944ce2d3190db953567473b11a092aad39ad5",
-      "pageCount": 159,
+      "contentSha256": "427af980ed33b288dbb0d751d499fac66841de9ef86a27ef42ac760558ccaf9b",
+      "pageCount": 157,
       "minimumGbrain": "0.42.72.1",
       "commit": "e55d702916c4d3ddbcac49b697f879808b160f59"
     },

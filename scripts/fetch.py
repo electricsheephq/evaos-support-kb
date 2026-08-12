@@ -20,7 +20,7 @@ from pathlib import PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "sources.json"
 UA = {"User-Agent": "evaos-support-kb/1.0"}
-RETIRED = re.compile(rb"\bopenclaw\b", re.I)
+RETIRED = re.compile(rb"openclaw", re.I)
 
 
 def download(url: str) -> bytes:

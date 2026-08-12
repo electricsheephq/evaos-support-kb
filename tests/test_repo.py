@@ -14,7 +14,7 @@ SOURCE_IDS = {"hermes-docs", "gbrain-docs", "paperclip-docs", "pipedream-docs", 
 
 class RepositoryTests(unittest.TestCase):
     def test_no_retired_product_content(self):
-        pattern = re.compile(r"\bopenclaw\b", re.I)
+        pattern = re.compile(r"openclaw", re.I)
         for source_id in SOURCE_IDS:
             for path in (ROOT / "sources" / source_id).rglob("*.md"):
                 self.assertIsNone(pattern.search(path.read_text(errors="replace")), path)

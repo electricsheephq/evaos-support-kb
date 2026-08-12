@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 evals/run.py
+          python3 tests/validate_manifest.py
+          bash -n scripts/install.sh scripts/install-skill.sh scripts/update.sh scripts/doctor.sh

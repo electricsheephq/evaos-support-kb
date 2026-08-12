@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-12T13:16:49Z",
+  "sources": [
+    {
+      "id": "hermes-docs",
+      "type": "git",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "ref": "v2026.8.3",
+      "contentSha256": "b184a4eb025cdd436f28f72d8a9c502a745fe798bf8cfa513d64f99a6f2e780a",
+      "pageCount": 17,
+      "minimumGbrain": "0.42.72.1",
+      "commit": "3c27eb6234bf91b8ceee9e9071591b31e9b148cb"
+    },
+    {
+      "id": "gbrain-docs",
+      "type": "git",
+      "upstream": "https://github.com/garrytan/gbrain",
+      "ref": "v0.42.72.1",
+      "contentSha256": "5e346fad3723ab6737d219e6b49a805d1f01aeee29fbc34dbc122f5a00166eed",
+      "pageCount": 84,
+      "minimumGbrain": "0.42.72.1",
+      "commit": "6d1232d5a67c9ab7086d00aaa4d362324919fb3d",
+      "latestObserved": "v0.45.2.0"
+    },
+    {
+      "id": "paperclip-docs",
+      "type": "git",
+      "upstream": "https://github.com/paperclipai/paperclip",
+      "ref": "v2026.722.0",
+      "contentSha256": "427af980ed33b288dbb0d751d499fac66841de9ef86a27ef42ac760558ccaf9b",
+      "pageCount": 157,
+      "minimumGbrain": "0.42.72.1",
+      "commit": "e55d702916c4d3ddbcac49b697f879808b160f59"
+    },
+    {
+      "id": "pipedream-docs",
+      "type": "saas",
+      "upstream": "https://pipedream.com/docs/llms-full.txt",
+      "ref": "weekly",
+      "contentSha256": "4216aa7b12fb15b0595e6edc826d1ba8b914dff5429ca961e0e0661da4558a74",
+      "pageCount": 1,
+      "minimumGbrain": "0.42.72.1",
+      "localFetchPresent": false
+    },
+    {
+      "id": "evaos-help",
+      "type": "curated",
+      "upstream": "https://github.com/electricsheephq/evaos-support-kb",
+      "ref": "main",
+      "contentSha256": "0b97c82e35666021d08f8b4195277193d0694b0508627acc31ad444fbc2d485c",
+      "pageCount": 5,
+      "minimumGbrain": "0.42.72.1"
+    }
+  ]
+}

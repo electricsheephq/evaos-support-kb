@@ -1,0 +1,71 @@
+name: Weekly documentation refresh
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      EVAOS_PIPEDREAM_CACHE_DIR: ${{ runner.temp }}/pipedream-cache
+      REFRESH_BRANCH: automation/weekly-support-kb-refresh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch pinned and weekly sources
+        run: python3 scripts/fetch.py
+      - name: Build deterministic manifest
+        run: SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" python3 scripts/build_manifest.py
+      - name: Run focused checks
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 evals/run.py
+          python3 tests/validate_manifest.py
+      - name: Verify permitted refresh paths
+        run: |
+          if git status --porcelain -- sources/pipedream-docs | grep -q .; then
+            echo "Pipedream corpus or metadata unexpectedly entered the public diff" >&2
+            exit 1
+          fi
+          unexpected="$(git status --porcelain | awk '{print $2}' | grep -Ev '^(kb-manifest\.json|sources/(hermes-docs|gbrain-docs|paperclip-docs)/)' || true)"
+          if [[ -n "$unexpected" ]]; then
+            echo "Unexpected weekly refresh paths:" >&2
+            echo "$unexpected" >&2
+            exit 1
+          fi
+      - name: Create or update refresh pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add kb-manifest.json sources/hermes-docs sources/gbrain-docs sources/paperclip-docs
+          if git diff --cached --quiet; then
+            echo "No public refresh changes"
+            exit 0
+          fi
+          git config user.name "evaOS Support KB Bot"
+          git config user.email "support-kb@users.noreply.github.com"
+          git fetch origin "$REFRESH_BRANCH:refs/remotes/origin/$REFRESH_BRANCH" || true
+          git checkout -B "$REFRESH_BRANCH"
+          git commit -m "chore: weekly support KB refresh"
+          git push --force-with-lease origin "HEAD:$REFRESH_BRANCH"
+          if gh pr view "$REFRESH_BRANCH" --json number >/dev/null 2>&1; then
+            gh pr edit "$REFRESH_BRANCH" \
+              --title "chore: weekly support KB refresh" \
+              --body "Automated refresh of pinned public corpora and the deterministic manifest. Pipedream content remains local-only and is not included."
+          else
+            gh pr create \
+              --base main \
+              --head "$REFRESH_BRANCH" \
+              --title "chore: weekly support KB refresh" \
+              --body "Automated refresh of pinned public corpora and the deterministic manifest. Pipedream content remains local-only and is not included."
+          fi

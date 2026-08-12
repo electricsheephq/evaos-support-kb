@@ -1,0 +1,8 @@
+[
+  {"question":"How do I configure a Telegram gateway in my agent runtime?","expectedSource":"hermes-docs","forbiddenSources":["pipedream-docs","paperclip-docs"]},
+  {"question":"How do I register a non-federated knowledge source?","expectedSource":"gbrain-docs","forbiddenSources":["hermes-docs","evaos-help"]},
+  {"question":"How do I assign an issue to an agent in the company control plane?","expectedSource":"paperclip-docs","forbiddenSources":["hermes-docs","pipedream-docs"]},
+  {"question":"How do I connect an external app action?","expectedSource":"pipedream-docs","forbiddenSources":["gbrain-docs","paperclip-docs"]},
+  {"question":"What safe details should I include in a support escalation?","expectedSource":"evaos-help","forbiddenSources":["hermes-docs","gbrain-docs"]}
+]
+

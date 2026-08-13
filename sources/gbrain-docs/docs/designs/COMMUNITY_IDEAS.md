@@ -276,7 +276,7 @@ triage report) and should be treated as a coordinated design, not piecemeal merg
   Windows" pass. *(A working Windows binary + CI target #180/#181 is the prerequisite for
   the full story.)*
 - **`.gbrainignore` / per-repo exclusion** (#1483 @eepaul; repo-local code filters
-  #1011 @AndrewLauder; `--respect-gitignore` #1159 @jetsetterfl) — **OPEN, high.** Sync
+  #1011 @contributor; `--respect-gitignore` #1159 @jetsetterfl) — **OPEN, high.** Sync
   indexes every file with no ignore mechanism (`data/`, `*.parquet`, fixtures, vendored
   trees), bloating DB + embedding cost. gitignore-parity `.gbrainignore` + per-source
   `excludePatterns`. *(See also the maintainer's walker-prune work; #1942 prunes
